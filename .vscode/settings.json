@@ -4,7 +4,11 @@
     "editor.inlineSuggest.enabled": false,
     "editor.occurrenceHighlight": "off",
     "editor.matchBrackets": "never",
-    "editor.quickSuggestions": false,
+    "editor.quickSuggestions": {
+      "comments": "off",
+      "strings": "off",
+      "other": "off"
+    },
     "editor.selectionHighlight": false,
     "editor.suggestOnTriggerCharacters": false,
     "editor.wordBasedSuggestions": "off"
