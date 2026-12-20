@@ -1,5 +1,7 @@
 # Shared Buttons
 
+> **AI disclaimer:** Literally all of it, I am so sorry.
+
 This project has separate host and client Tkinter programs. The host owns the
 button state and serves it over TCP; clients receive live updates and can claim
 or release buttons.
