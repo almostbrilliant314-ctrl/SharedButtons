@@ -47,19 +47,41 @@ class ClientWindow:
             owner = button["owner_name"]
             is_mine = button["owner"] == self.client_id
             unavailable = owner is not None and not is_mine
-            text = "Release" if is_mine else ("Claimed: " + owner if unavailable else "Claim")
-            frame = ttk.Frame(self.buttons_frame, borderwidth=1, relief=tk.RIDGE, padding=8)
+            if is_mine:
+                background = "#55b86a"
+                foreground = "#ffffff"
+            elif unavailable:
+                background = "#d9534f"
+                foreground = "#ffffff"
+            else:
+                background = "#d9d9d9"
+                foreground = "#000000"
+
+            frame = tk.Frame(
+                self.buttons_frame,
+                bg=background,
+                highlightbackground="#777777",
+                highlightthickness=1,
+                padx=8,
+                pady=8,
+                cursor="arrow" if unavailable else "hand2",
+            )
             frame.grid(row=index // columns, column=index % columns, padx=5, pady=5, sticky="nsew")
-            title = ttk.Label(frame, text=button["label"], font=("TkDefaultFont", 12, "bold"))
-            title.pack(fill=tk.X)
-            owner_label = ttk.Label(frame, text=owner or "Unclaimed")
-            owner_label.pack(fill=tk.X)
-            ttk.Button(
+            title = tk.Label(
                 frame,
-                text=text,
-                command=lambda button_id=button["id"]: self.click(button_id),
-                state=tk.DISABLED if unavailable else tk.NORMAL,
-            ).pack(pady=(5, 0))
+                text=button["label"],
+                bg=background,
+                fg=foreground,
+                font=("TkDefaultFont", 12, "bold"),
+            )
+            title.pack(fill=tk.X)
+            owner_label = tk.Label(
+                frame,
+                text=("Claimed: " + owner if unavailable else ("Claimed by you" if is_mine else "Unclaimed")),
+                bg=background,
+                fg=foreground,
+            )
+            owner_label.pack(fill=tk.X)
 
             def card_click(
                 _event,

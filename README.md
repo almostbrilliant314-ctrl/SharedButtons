@@ -49,6 +49,8 @@ with the port. For example:
 - Clicking an unclaimed button claims it for the connected client.
 - Clicking a button owned by that client releases it.
 - Buttons owned by another client cannot be claimed.
+- The client card is green while claimed by that client and red while claimed
+  by another client.
 - The host can add and remove buttons. Removing a button also removes its
   claim.
 - If a client connection drops, the client retries automatically every two
