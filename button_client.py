@@ -50,14 +50,28 @@ class ClientWindow:
             text = "Release" if is_mine else ("Claimed: " + owner if unavailable else "Claim")
             frame = ttk.Frame(self.buttons_frame, borderwidth=1, relief=tk.RIDGE, padding=8)
             frame.grid(row=index // columns, column=index % columns, padx=5, pady=5, sticky="nsew")
-            ttk.Label(frame, text=button["label"], font=("TkDefaultFont", 12, "bold")).pack()
-            ttk.Label(frame, text=owner or "Unclaimed").pack()
+            title = ttk.Label(frame, text=button["label"], font=("TkDefaultFont", 12, "bold"))
+            title.pack(fill=tk.X)
+            owner_label = ttk.Label(frame, text=owner or "Unclaimed")
+            owner_label.pack(fill=tk.X)
             ttk.Button(
                 frame,
                 text=text,
                 command=lambda button_id=button["id"]: self.click(button_id),
                 state=tk.DISABLED if unavailable else tk.NORMAL,
             ).pack(pady=(5, 0))
+
+            def card_click(
+                _event,
+                button_id=button["id"],
+                unavailable=unavailable,
+            ):
+                if not unavailable:
+                    self.click(button_id)
+
+            frame.bind("<Button-1>", card_click)
+            title.bind("<Button-1>", card_click)
+            owner_label.bind("<Button-1>", card_click)
 
 
 def main():
