@@ -1,0 +1,20 @@
+This program is intended to use PyGame to display a series of buttons and their states,
+detect button clicks, and do stuff based on those button clicks.
+The state of the buttons will be stored on the host application.
+The client and host will use Warpgate to communicate with eachother,
+the host providing the state of the buttons, and the client sending any interactions that might occur.
+
+This seems like it should be really easy, and I'm excited to figure out how I'm going to either
+implement it or mess it up.
+
+I'll formalize the interfaces between stuff, I guess.
+
+So, Model, View, Controller.
+
+Admittedly,  I still don't have a perfect idea about how I'm meant to separate those in practice.
+The fact that the View is also the thing that receives input and output is probably not great.
+
+Model is pretty simple, at least for now. An array of buttons, each of which has a name, a type, and a state.
+I'm adding types in case I want to do more stuff later, but I dunno. For now I just need booleans.
+
+You'll see a lot of model.SetButton(name, state), and that'll appropriately do the thing

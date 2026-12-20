@@ -1,0 +1,16 @@
+{
+  "[plaintext]": {
+    "editor.bracketPairColorization.enabled": false,
+    "editor.inlineSuggest.enabled": false,
+    "editor.occurrenceHighlight": "off",
+    "editor.matchBrackets": "never",
+    "editor.quickSuggestions": false,
+    "editor.selectionHighlight": false,
+    "editor.suggestOnTriggerCharacters": false,
+    "editor.wordBasedSuggestions": "off"
+  },
+  "github.copilot.enable": {
+    "*": true,
+    "plaintext": false
+  }
+}
